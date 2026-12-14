@@ -265,21 +265,28 @@ const projects: PortfolioProject[] = [
 
 /* =========================================================
    CAREER EXPERIENCE & EDUCATION
-   Wording and dates are based on the supplied CV.
+   Career details are based on the supplied CV and user updates.
 ========================================================= */
 
 type WorkExperience = {
   period: string;
   role: string;
   company: string;
-  location: string;
+  location?: string;
   highlights: string[];
   stack: string[];
 };
 
 const experiences: WorkExperience[] = [
   {
-    period: "04/2026 – PRESENT",
+    period: "12/2026 – PRESENT",
+    role: "Software and Mobile App Developer",
+    company: "TrackAlways",
+    highlights: [],
+    stack: [],
+  },
+  {
+    period: "04/2026 – 11/2026",
     role: "Senior Full-Stack Developer",
     company: "Elimn",
     location: "Nairobi, Kenya",
@@ -1122,14 +1129,18 @@ export default function Home() {
                   <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-[rgba(109,132,255,0.18)] pb-4">
                     <div>
                       <div className="mb-1 flex items-center gap-2"><Briefcase size={18} className="text-[#C8FF00]" /><h3 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">{experience.role}</h3></div>
-                      <p className="text-sm font-semibold text-cyan-300">{experience.company} <span className="text-slate-500">•</span> <span className="font-normal text-slate-400">{experience.location}</span></p>
+                      <p className="text-sm font-semibold text-cyan-300">{experience.company}{experience.location && <> <span className="text-slate-500">•</span> <span className="font-normal text-slate-400">{experience.location}</span></>}</p>
                     </div>
                     <span className="border border-[#C8FF00]/40 bg-[#C8FF00]/10 px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#C8FF00]">{experience.period}</span>
                   </div>
-                  <ul className="mb-5 space-y-2.5">
-                    {experience.highlights.map((highlight) => <li key={highlight} className="flex items-start gap-3 text-sm leading-relaxed text-slate-300"><span className="mt-1 shrink-0 font-mono text-[10px] text-[#C8FF00]">■</span><span>{highlight}</span></li>)}
-                  </ul>
-                  <div className="flex flex-wrap items-center gap-2 border-t border-[rgba(109,132,255,0.12)] pt-4"><span className="mr-1 font-mono text-[10px] font-bold tracking-wider text-slate-500">TECH STACK</span>{experience.stack.map((technology) => <span key={technology} className="border border-[#4965FF]/30 bg-[#4965FF]/10 px-2 py-1 font-mono text-[10px] text-slate-300">{technology}</span>)}</div>
+                  {experience.highlights.length > 0 && (
+                    <ul className="mb-5 space-y-2.5">
+                      {experience.highlights.map((highlight) => <li key={highlight} className="flex items-start gap-3 text-sm leading-relaxed text-slate-300"><span className="mt-1 shrink-0 font-mono text-[10px] text-[#C8FF00]">■</span><span>{highlight}</span></li>)}
+                    </ul>
+                  )}
+                  {experience.stack.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 border-t border-[rgba(109,132,255,0.12)] pt-4"><span className="mr-1 font-mono text-[10px] font-bold tracking-wider text-slate-500">TECH STACK</span>{experience.stack.map((technology) => <span key={technology} className="border border-[#4965FF]/30 bg-[#4965FF]/10 px-2 py-1 font-mono text-[10px] text-slate-300">{technology}</span>)}</div>
+                  )}
                 </motion.article>
               ))}
             </div>
