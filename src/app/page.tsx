@@ -671,7 +671,7 @@ function PortfolioHeader() {
                 download="Alex_Aganga_Nyokwoyo_CV.pdf"
                 className="portfolio-action portfolio-action-secondary"
               >
-                <Download size={15} />
+                <span className="portfolio-action-icon" aria-hidden="true"><Download size={15} /></span>
                 <span>CV / RESUME</span>
               </a>
               <motion.a
@@ -684,7 +684,8 @@ function PortfolioHeader() {
                 whileTap={{ scale: 0.96 }}
                 className="portfolio-action portfolio-action-primary"
               >
-                LET&apos;S TALK <ArrowUpRight size={16} />
+                <span>LET&apos;S TALK</span>
+                <span className="portfolio-action-icon" aria-hidden="true"><ArrowUpRight size={16} /></span>
               </motion.a>
             </div>
 
@@ -813,9 +814,10 @@ function PortfolioHeader() {
                 className="portfolio-action portfolio-action-secondary mt-4 min-h-[52px] w-full justify-between"
               >
                 <span className="flex items-center gap-2">
-                  <Download size={16} /> DOWNLOAD CV / RESUME
+                  <span className="portfolio-action-icon" aria-hidden="true"><Download size={16} /></span>
+                  DOWNLOAD CV / RESUME
                 </span>
-                <ArrowUpRight size={18} />
+                <span className="portfolio-action-icon" aria-hidden="true"><ArrowUpRight size={18} /></span>
               </a>
 
               <motion.a
@@ -828,7 +830,8 @@ function PortfolioHeader() {
                 whileTap={{ scale: 0.97, boxShadow: "0 0 30px rgba(200,255,0,0.4)" }}
                 className="portfolio-action portfolio-action-primary mt-3 min-h-[54px] w-full justify-between"
               >
-                LET&apos;S TALK <ArrowUpRight size={19} />
+                <span>LET&apos;S TALK</span>
+                <span className="portfolio-action-icon" aria-hidden="true"><ArrowUpRight size={19} /></span>
               </motion.a>
 
               <p className="mt-5 flex items-center gap-2 font-mono text-[10px] tracking-[0.08em] text-slate-400">
@@ -1063,12 +1066,16 @@ export default function Home() {
           .site-root .project-expanded ul { display: grid; gap: 7px; padding-left: 19px; list-style: disc; }
           .site-root .project-expanded li::marker { color: #C8FF00; }
           .site-root .project-detail-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 15px; color: #C8FF00; font-family: var(--font-code); font-size: .76rem; font-weight: 800; }
-          .site-root .portfolio-action { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; gap: 9px; padding: 0 14px; font-family: var(--font-code); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease, border-color .18s ease; -webkit-tap-highlight-color: transparent; }
-          .site-root .portfolio-action:active { transform: translateY(1px) scale(.97); box-shadow: 0 0 22px rgba(200,255,0,.2); }
-          .site-root .portfolio-action-secondary { border: 1px solid rgba(73,101,255,.65); background: rgba(73,101,255,.1); color: #F1F4FF; }
-          .site-root .portfolio-action-secondary:hover { border-color: #C8FF00; color: #C8FF00; background: rgba(73,101,255,.18); }
-          .site-root .portfolio-action-primary { border: 1px solid #C8FF00; background: #C8FF00; color: #04060F; clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px)); }
-          .site-root .portfolio-action-primary:hover { background: #DAFF4A; box-shadow: 0 0 25px rgba(200,255,0,.25); }
+          .site-root .portfolio-action { position: relative; display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border-radius: 999px; font-family: var(--font-code); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease, border-color .18s ease; -webkit-tap-highlight-color: transparent; }
+          .site-root .portfolio-action.w-full { justify-content: space-between; }
+          .site-root .portfolio-action-icon { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border-radius: 50%; background: rgba(148,163,184,.1); color: currentColor; transition: background .18s ease, transform .18s ease; }
+          .site-root .portfolio-action:active { transform: translateY(1px) scale(.98); box-shadow: 0 0 22px rgba(200,255,0,.16); }
+          .site-root .portfolio-action-secondary { border: 1px solid rgba(148,163,184,.24); background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(73,101,255,.09)); color: #F1F4FF; box-shadow: inset 0 1px 0 rgba(255,255,255,.045); backdrop-filter: blur(12px); }
+          .site-root .portfolio-action-secondary:hover { transform: translateY(-1px); border-color: rgba(200,255,0,.52); color: #F7FFD8; background: linear-gradient(145deg, rgba(200,255,0,.09), rgba(73,101,255,.12)); box-shadow: 0 9px 24px rgba(0,0,0,.2); }
+          .site-root .portfolio-action-secondary:hover .portfolio-action-icon { transform: scale(1.04); background: rgba(200,255,0,.14); color: #D9FF70; }
+          .site-root .portfolio-action-primary { border: 1px solid transparent; background: linear-gradient(135deg, #D9FF67, #BCF300); color: #08100A; box-shadow: 0 8px 22px rgba(175,220,0,.14), inset 0 1px 0 rgba(255,255,255,.48); }
+          .site-root .portfolio-action-primary .portfolio-action-icon { background: rgba(4,6,15,.1); }
+          .site-root .portfolio-action-primary:hover { transform: translateY(-1px); background: linear-gradient(135deg, #E5FF9B, #CFFF3A); box-shadow: 0 12px 28px rgba(175,220,0,.22), inset 0 1px 0 rgba(255,255,255,.58); }
           .site-root .experience-card { border: 1px solid rgba(109,132,255,.24); background: linear-gradient(150deg, rgba(10,16,33,.94), rgba(6,11,25,.96)); }
           .site-root .experience-card:hover { border-color: rgba(73,101,255,.65); }
           .site-root .project-lightbox { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: rgba(2,4,12,.94); backdrop-filter: blur(12px); }
@@ -1164,9 +1171,17 @@ export default function Home() {
                     <span className="border border-[#C8FF00]/40 bg-[#C8FF00]/10 px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#C8FF00]">{experience.period}</span>
                   </div>
                   {experience.highlights.length > 0 && (
-                    <ul className="mb-5 space-y-2.5">
-                      {experience.highlights.map((highlight) => <li key={highlight} className="flex items-start gap-3 text-sm leading-relaxed text-slate-300"><span className="mt-1 shrink-0 font-mono text-[10px] text-[#C8FF00]">■</span><span>{highlight}</span></li>)}
-                    </ul>
+                    <div className="mb-6">
+                      <p className="mb-3 font-mono text-[10px] font-bold tracking-[0.16em] text-slate-500">RESPONSIBILITIES</p>
+                      <ul className="grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2">
+                        {experience.highlights.map((highlight) => (
+                          <li key={highlight} className="flex items-start gap-3 text-sm leading-relaxed text-slate-300">
+                            <span className="mt-1 shrink-0 font-mono text-[10px] text-[#C8FF00]" aria-hidden="true">■</span>
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
                   {experience.stack.length > 0 && (
                     <div className="flex flex-wrap items-center gap-2 border-t border-[rgba(109,132,255,0.12)] pt-4"><span className="mr-1 font-mono text-[10px] font-bold tracking-wider text-slate-500">TECH STACK</span>{experience.stack.map((technology) => <span key={technology} className="border border-[#4965FF]/30 bg-[#4965FF]/10 px-2 py-1 font-mono text-[10px] text-slate-300">{technology}</span>)}</div>

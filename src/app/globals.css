@@ -3318,6 +3318,35 @@ p {
 
 .site-header {
   isolation: isolate;
+  background: linear-gradient(180deg, #080c1a, #04060f);
+  box-shadow: 0 12px 36px rgba(2, 5, 15, 0.16);
+}
+
+.site-header .site-header-actions {
+  gap: 10px;
+}
+
+.site-header .mobile-navigation-toggle {
+  border-radius: 14px;
+  background-image: linear-gradient(145deg, rgba(73, 101, 255, 0.14), rgba(255, 255, 255, 0.035));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.site-header .mobile-navigation-toggle:hover {
+  transform: translateY(-1px);
+  border-color: rgba(200, 255, 0, 0.58);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), 0 0 18px rgba(200, 255, 0, 0.08);
+}
+
+.site-header .site-header-mobile-menu a:not(.portfolio-action) {
+  border-radius: 12px;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.site-header .site-header-mobile-menu a:not(.portfolio-action):hover {
+  transform: translateY(-1px);
 }
 
 .site-header .availability-pill {
@@ -3364,6 +3393,13 @@ p {
 @media (max-width: 359px) {
   .site-header .availability-pill {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header .mobile-navigation-toggle,
+  .site-header .site-header-mobile-menu a:not(.portfolio-action) {
+    transition: none;
   }
 }
 
