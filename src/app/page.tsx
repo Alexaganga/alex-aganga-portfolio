@@ -12,6 +12,7 @@ import { QRCodeSVG } from "qrcode.react";
 import {
   Activity,
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   BrainCircuit,
   Briefcase,
@@ -22,6 +23,7 @@ import {
   ExternalLink,
   GraduationCap,
   Mail,
+  MapPin,
   Menu,
   Minus,
   Plus,
@@ -84,6 +86,10 @@ const navItems = [
   { label: "Services", href: "#services" },
   { label: "Contact", href: "#contact" },
 ];
+
+const footerNavItems = navItems.filter(({ label }) =>
+  ["About", "Experience", "Projects", "Expertise", "Contact"].includes(label),
+);
 
 function scrollToSection(href: string): void {
   if (typeof window === "undefined") return;
@@ -1019,7 +1025,7 @@ export default function Home() {
           .site-root .footer-inner span, .site-root .footer-inner a { font-size: clamp(0.95rem, 1.15vw, 1.15rem) !important; font-weight: 900 !important; line-height: 1.6; }
           .site-root .site-header nav[aria-label="Main navigation"] a { font-size: 0.78rem !important; font-weight: 800 !important; }
           .site-root .site-header nav[aria-label="Mobile navigation"] a { font-size: 0.98rem !important; font-weight: 800 !important; }
-          .site-root .site-header a:focus-visible, .site-root .site-header button:focus-visible, .site-root a:focus-visible, .site-root button:focus-visible { outline: 2px solid #C8FF00; outline-offset: 4px; }
+          .site-root :is(a[href], button):focus-visible { outline: 2px solid #D9FF67; outline-offset: 4px; box-shadow: 0 0 0 4px rgba(200,255,0,.12), 0 0 22px rgba(200,255,0,.18); }
           .site-root .tools-track .tool-item { font-size: 1.04rem !important; font-weight: 700 !important; }
           .site-root .tools-track .tool-item svg { width: 22px; height: 22px; }
           .site-root .project-card-premium { display: flex; height: 100%; flex-direction: column; padding: clamp(17px, 1.8vw, 25px); border: 1px solid rgba(93, 115, 185, 0.3); background: linear-gradient(155deg, rgba(9, 17, 37, .98), rgba(5, 10, 24, .98)); box-shadow: inset 0 1px 0 rgba(255,255,255,.018); }
@@ -1326,7 +1332,118 @@ export default function Home() {
         <div className="footer-ticker" aria-label="Technology should simplify life"><div className="footer-ticker-track" aria-hidden="true">{Array.from({ length: 4 }, (_, index) => <div key={index} style={{ display: "flex", alignItems: "center", gap: 27 }}><span>ENGINEER THE FUTURE</span><span className="ticker-star">✳</span><span>BUILD WITH PURPOSE</span><span className="ticker-star">✳</span><span>TECHNOLOGY SHOULD SIMPLIFY LIFE</span><span className="ticker-star">✳</span></div>)}</div></div>
 
         {/* FOOTER */}
-        <footer className="site-footer"><div className="container-hud footer-inner flex flex-wrap items-center justify-between gap-4"><span className="font-extrabold tracking-wide">© {new Date().getFullYear()} ALEX AGANGA. CODING YOUR DREAMS INTO A REALITY.</span><div className="flex flex-wrap items-center gap-4"><a href={CV_URL} download="Alex_Aganga_Nyokwoyo_CV.pdf" className="footer-cv-link"><Download size={15} /> DOWNLOAD CV</a><a href="#home" onClick={(event) => { event.preventDefault(); scrollToSection("#home"); }} className="font-extrabold tracking-wider">BACK TO TOP ↑</a></div><span className="font-extrabold tracking-wide">ALEX AGANGA / SYSTEM ONLINE</span></div></footer>
+        <footer className="site-footer-modern">
+          <div className="container-hud site-footer-inner">
+            <div className="site-footer-grid">
+              <div className="footer-brand-block">
+                <a
+                  href="#home"
+                  className="footer-brand-link"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    scrollToSection("#home");
+                  }}
+                >
+                  <span className="footer-brand-mark" aria-hidden="true"><Crosshair size={22} /></span>
+                  <span className="footer-brand-wordmark">
+                    <strong>ALEX AGANGA</strong>
+                    <small>SOFTWARE &amp; DIGITAL SYSTEMS ENGINEER</small>
+                  </span>
+                </a>
+                <p className="footer-brand-copy">
+                  Building thoughtful web, mobile, and cloud products that solve real problems.
+                </p>
+                <p className="footer-location"><MapPin size={15} aria-hidden="true" /> Nairobi, Kenya</p>
+              </div>
+
+              <nav className="footer-column" aria-label="Footer navigation">
+                <h2 className="footer-column-heading">EXPLORE</h2>
+                <ul className="footer-nav-list">
+                  {footerNavItems.map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        className="footer-nav-link"
+                        onClick={(event) => {
+                          event.preventDefault();
+                          scrollToSection(item.href);
+                        }}
+                      >
+                        <span>{item.label}</span><ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+
+              <div className="footer-column footer-connect-column">
+                <h2 className="footer-column-heading">CONNECT</h2>
+                {EMAIL_CONFIGURED && (
+                  <a className="footer-email-link" href={`mailto:${EMAIL}`}>
+                    <Mail size={16} aria-hidden="true" />
+                    <span>{EMAIL}</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                )}
+                <div className="footer-social-links" role="group" aria-label="Social links">
+                  {socialProfiles.map((profile) => {
+                    const Icon = profile.Icon;
+                    return (
+                      <a
+                        key={profile.name}
+                        href={profile.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="footer-social-link"
+                        aria-label={`Visit Alex Aganga on ${profile.name}`}
+                        title={profile.name}
+                      >
+                        <Icon size={17} color={profile.color} aria-hidden="true" />
+                      </a>
+                    );
+                  })}
+                </div>
+                <a href={CV_URL} download="Alex_Aganga_Nyokwoyo_CV.pdf" className="footer-cv-link">
+                  <Download size={15} aria-hidden="true" /> Download résumé
+                </a>
+              </div>
+
+              <div className="footer-cta-card">
+                <span className="footer-availability"><i aria-hidden="true" /> AVAILABLE FOR WORK</span>
+                <h2>Have a product in mind?</h2>
+                <p>Let&apos;s turn a useful idea into something real.</p>
+                <a
+                  href="#contact"
+                  className="footer-cta-link"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    scrollToSection("#contact");
+                  }}
+                >
+                  <span>Start a conversation</span><ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="site-footer-bottom">
+              <span className="footer-copyright">© {new Date().getFullYear()} Alex Aganga. All rights reserved.</span>
+              <span className="footer-built-note">Designed &amp; built in Nairobi, Kenya.</span>
+              <div className="footer-bottom-actions">
+                <span className="footer-system-status"><i aria-hidden="true" /> SYSTEM ONLINE</span>
+                <a
+                  href="#home"
+                  className="footer-backtop-link"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    scrollToSection("#home");
+                  }}
+                >
+                  <span>BACK TO TOP</span><ArrowUp size={15} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </footer>
       </main>
     </MotionConfig>
   );
