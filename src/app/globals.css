@@ -3320,6 +3320,53 @@ p {
   isolation: isolate;
 }
 
+.site-header .availability-pill {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: var(--lime);
+  font-family: var(--font-code);
+  font-size: clamp(0.64rem, 0.72vw, 0.75rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.site-header .availability-indicator {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 9999px;
+  background: var(--lime);
+  box-shadow: 0 0 10px rgba(200, 255, 0, 0.75);
+}
+
+.site-header .availability-label-full {
+  display: inline;
+}
+
+.site-header .availability-label-short {
+  display: none;
+}
+
+@media (max-width: 1279px) {
+  .site-header .availability-label-full {
+    display: none;
+  }
+
+  .site-header .availability-label-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header .availability-pill {
+    display: none;
+  }
+}
+
 .site-header nav[aria-label="Main navigation"] a {
   font-size: 13px;
   font-weight: 700;
