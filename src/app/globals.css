@@ -3128,7 +3128,7 @@ background 0.25s ease,
 
   .section-block {
 
-    padding-block: 75px;
+    padding-block: 48px;
 
   }
 
@@ -3242,7 +3242,7 @@ background 0.25s ease,
 ========================================================= */
 
 :root {
-  --section-space: clamp(76px, 8.5vw, 116px);
+  --section-space: clamp(40px, 3vw, 48px);
   --body-size: 17px;
   --body-size-small: 15.5px;
   --heading-weight: 700;
@@ -3416,7 +3416,7 @@ p {
 
 .hero-section {
   padding-top: clamp(124px, 15vh, 158px);
-  padding-bottom: clamp(82px, 9vh, 112px);
+  padding-bottom: clamp(40px, 4.5vh, 54px);
 }
 
 .hero-topline {
@@ -3890,7 +3890,7 @@ p {
   }
 
   .section-block {
-    padding-block: 82px;
+    padding-block: 40px;
     scroll-margin-top: 88px;
   }
 
@@ -3914,7 +3914,7 @@ p {
   .hero-section {
     min-height: auto;
     padding-top: 118px;
-    padding-bottom: 82px;
+    padding-bottom: 44px;
   }
 
   .hero-topline {
@@ -4118,7 +4118,7 @@ p {
   }
 
   .section-block {
-    padding-block: 70px;
+    padding-block: 34px;
   }
 
   .section-heading {
@@ -4131,7 +4131,7 @@ p {
 
   .hero-section {
     padding-top: 108px;
-    padding-bottom: 65px;
+    padding-bottom: 38px;
   }
 
   .hero-topline {
