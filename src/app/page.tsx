@@ -21,6 +21,8 @@ import {
   Crosshair,
   Download,
   ExternalLink,
+  Eye,
+  FileText,
   GraduationCap,
   Mail,
   MapPin,
@@ -546,11 +548,12 @@ const metrics = [
    HEADER & RESPONSIVE NAVIGATION
 ========================================================= */
 
-function PortfolioHeader() {
+function PortfolioHeader({ onOpenResume }: { onOpenResume: (returnFocusTarget: HTMLElement) => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("#home");
   const [pendingMobileNavigation, setPendingMobileNavigation] = useState<string | null>(null);
   const scrollProgressRef = useRef<HTMLSpanElement>(null);
+  const mobileNavigationToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -706,14 +709,14 @@ function PortfolioHeader() {
 
             {/* Kept beside the brand on desktop, never squeezed into the nav row. */}
             <div className="site-header-actions hidden xl:flex">
-              <a
-                href={CV_URL}
-                download="Alex_Aganga_Nyokwoyo_CV.pdf"
+              <button
+                type="button"
+                onClick={(event) => onOpenResume(event.currentTarget)}
                 className="portfolio-action portfolio-action-secondary"
               >
-                <span className="portfolio-action-icon" aria-hidden="true"><Download size={15} /></span>
+                <span className="portfolio-action-icon" aria-hidden="true"><FileText size={15} /></span>
                 <span>CV / RESUME</span>
-              </a>
+              </button>
               <motion.a
                 href="#contact"
                 onClick={(event) => {
@@ -730,6 +733,7 @@ function PortfolioHeader() {
             </div>
 
             <motion.button
+              ref={mobileNavigationToggleRef}
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
               whileTap={{ scale: 0.9 }}
@@ -849,17 +853,20 @@ function PortfolioHeader() {
                 })}
               </div>
 
-              <a
-                href={CV_URL}
-                download="Alex_Aganga_Nyokwoyo_CV.pdf"
+              <button
+                type="button"
+                onClick={(event) => {
+                  setMenuOpen(false);
+                  onOpenResume(mobileNavigationToggleRef.current ?? event.currentTarget);
+                }}
                 className="portfolio-action portfolio-action-secondary mt-4 min-h-[52px] w-full justify-between"
               >
                 <span className="flex items-center gap-2">
-                  <span className="portfolio-action-icon" aria-hidden="true"><Download size={16} /></span>
-                  DOWNLOAD CV / RESUME
+                  <span className="portfolio-action-icon" aria-hidden="true"><FileText size={16} /></span>
+                  VIEW CV / RESUME
                 </span>
                 <span className="portfolio-action-icon" aria-hidden="true"><ArrowUpRight size={18} /></span>
-              </a>
+              </button>
 
               <motion.a
                 href="#contact"
@@ -1021,6 +1028,41 @@ function ProjectCard({ project, index, expanded, onToggle, onOpenScreenshot }: P
 export default function Home() {
   const [expandedProject, setExpandedProject] = useState<number | null>(null);
   const [selectedScreenshot, setSelectedScreenshot] = useState<PortfolioProject | null>(null);
+  const [resumePreviewOpen, setResumePreviewOpen] = useState(false);
+  const resumeDialogRef = useRef<HTMLDialogElement>(null);
+  const resumeCloseButtonRef = useRef<HTMLButtonElement>(null);
+  const resumeReturnFocusRef = useRef<HTMLElement | null>(null);
+
+  const openResumePreview = (returnFocusTarget: HTMLElement) => {
+    resumeReturnFocusRef.current = returnFocusTarget;
+    setResumePreviewOpen(true);
+  };
+
+  useEffect(() => {
+    const dialog = resumeDialogRef.current;
+    if (!dialog) return;
+
+    if (resumePreviewOpen && !dialog.open) dialog.showModal();
+    if (!resumePreviewOpen && dialog.open) dialog.close();
+  }, [resumePreviewOpen]);
+
+  useEffect(() => {
+    if (!resumePreviewOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const returnFocusTarget = resumeReturnFocusRef.current;
+    document.body.style.overflow = "hidden";
+    const focusFrame = window.requestAnimationFrame(() => resumeCloseButtonRef.current?.focus());
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.cancelAnimationFrame(focusFrame);
+      window.requestAnimationFrame(() => {
+        if (returnFocusTarget?.isConnected) returnFocusTarget.focus();
+        resumeReturnFocusRef.current = null;
+      });
+    };
+  }, [resumePreviewOpen]);
 
   useEffect(() => {
     if (!selectedScreenshot) return;
@@ -1131,7 +1173,7 @@ export default function Home() {
         `}</style>
 
         <a href="#main-content" className="skip-link">Skip to main content</a>
-        <PortfolioHeader />
+        <PortfolioHeader onOpenResume={openResumePreview} />
         <div id="main-content" tabIndex={-1} />
 
         {/* HERO */}
@@ -1146,7 +1188,7 @@ export default function Home() {
                 <p className="hero-description">I&apos;m Alex Aganga, a software engineering professional focused on <strong>full-stack development</strong>, <strong>AI-driven solutions</strong>, <strong>application security</strong>, and <strong>DevSecOps</strong>. I turn complex technical challenges into practical digital solutions.</p>
                 <div className="hero-actions flex flex-wrap gap-3">
                   <a href="#projects" onClick={(event) => { event.preventDefault(); scrollToSection("#projects"); }} className="hud-button hud-button-lime">EXPLORE MY WORK <ArrowUpRight size={16} /></a>
-                  <a href={CV_URL} download="Alex_Aganga_Nyokwoyo_CV.pdf" className="hud-button border-[#4965FF]/60 bg-[#4965FF]/15 text-white hover:border-[#C8FF00] hover:text-[#C8FF00]"><Download size={16} /> DOWNLOAD CV</a>
+                  <button type="button" onClick={(event) => openResumePreview(event.currentTarget)} className="hud-button border-[#4965FF]/60 bg-[#4965FF]/15 text-white hover:border-[#C8FF00] hover:text-[#C8FF00]"><Eye size={16} /> VIEW MY RESUME</button>
                   <a href="#contact" onClick={(event) => { event.preventDefault(); scrollToSection("#contact"); }} className="hud-button">INITIATE CONTACT <ArrowRight size={16} /></a>
                 </div>
                 <div className="hero-socials flex flex-wrap items-center gap-4">
@@ -1272,6 +1314,64 @@ export default function Home() {
           )}
         </AnimatePresence>
 
+        {/* RÉSUMÉ PREVIEW */}
+        <dialog
+          ref={resumeDialogRef}
+          className="resume-preview-dialog"
+          aria-labelledby="resume-preview-title"
+          onCancel={(event) => {
+            event.preventDefault();
+            setResumePreviewOpen(false);
+          }}
+          onClose={() => setResumePreviewOpen(false)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setResumePreviewOpen(false);
+          }}
+        >
+          <div className="resume-preview-shell">
+            <div className="resume-preview-header">
+              <div className="resume-preview-heading-group">
+                <span className="resume-preview-mark" aria-hidden="true"><FileText size={21} /></span>
+                <div>
+                  <p className="resume-preview-kicker">DOCUMENT / PDF PREVIEW</p>
+                  <h2 id="resume-preview-title">Alex Aganga Résumé</h2>
+                </div>
+              </div>
+              <button
+                ref={resumeCloseButtonRef}
+                type="button"
+                className="resume-preview-close"
+                onClick={() => setResumePreviewOpen(false)}
+                aria-label="Close résumé preview"
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="resume-preview-toolbar">
+              <span><Eye size={14} aria-hidden="true" /> PREVIEWING RÉSUMÉ</span>
+              <a href={CV_URL} target="_blank" rel="noopener noreferrer">
+                <ExternalLink size={14} aria-hidden="true" /> Open PDF in new tab
+              </a>
+            </div>
+
+            <div className="resume-preview-frame">
+              <iframe
+                src={`${CV_URL}#view=FitH`}
+                title="Alex Aganga résumé PDF preview"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="resume-preview-actions">
+              <p>Review the résumé here, then save a copy if you need one.</p>
+              <a href={CV_URL} download="Alex_Aganga_Nyokwoyo_CV.pdf" className="portfolio-action portfolio-action-primary">
+                <span>DOWNLOAD PDF</span><span className="portfolio-action-icon" aria-hidden="true"><Download size={16} /></span>
+              </a>
+            </div>
+          </div>
+        </dialog>
+
         {/* METRICS */}
         <section className="section-block" style={{ paddingTop: 0 }}>
           <div className="container-hud w-full min-w-0">
@@ -1353,7 +1453,7 @@ export default function Home() {
                 <div className="contact-list">
                   <a className="contact-row" href="https://github.com/Alexaganga" target="_blank" rel="noopener noreferrer"><FaGithub color="#F4F4F4" size={19} /> GITHUB PROFILE <ArrowUpRight size={13} /></a>
                   {EMAIL_CONFIGURED && <a className="contact-row" href={`mailto:${EMAIL}`} aria-label={`Send an email to ${EMAIL}`} title={`Email ${EMAIL}`}><Mail size={18} /><span className="contact-email-address">{EMAIL}</span><ArrowUpRight size={15} /></a>}
-                  <a className="contact-row" href={CV_URL} download="Alex_Aganga_Nyokwoyo_CV.pdf"><Download size={18} /> DOWNLOAD MY CV <ArrowUpRight size={15} /></a>
+                  <button type="button" className="contact-row contact-resume-button" onClick={(event) => openResumePreview(event.currentTarget)}><Eye size={18} /> VIEW MY RESUME <ArrowUpRight size={15} /></button>
                 </div>
               </div>
               <div className="cube-stage" role="img" aria-label="Animated futuristic wireframe cube with orbital rings"><div className="cube-orbit" /><div className="cube-orbit cube-orbit-two" /><div className="cube-core"><div className="cube-face cube-front" /><div className="cube-face cube-back" /><div className="cube-face cube-left" /><div className="cube-face cube-right" /><div className="cube-face cube-top" /><div className="cube-face cube-bottom" /></div></div>
@@ -1441,9 +1541,9 @@ export default function Home() {
                     );
                   })}
                 </div>
-                <a href={CV_URL} download="Alex_Aganga_Nyokwoyo_CV.pdf" className="footer-cv-link">
-                  <Download size={15} aria-hidden="true" /> Download résumé
-                </a>
+                <button type="button" className="footer-cv-link" onClick={(event) => openResumePreview(event.currentTarget)}>
+                  <Eye size={15} aria-hidden="true" /> Preview résumé
+                </button>
               </div>
 
               <div className="footer-cta-card">
