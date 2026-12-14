@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { IconType } from "react-icons";
 import {
@@ -550,6 +550,36 @@ function PortfolioHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("#home");
   const [pendingMobileNavigation, setPendingMobileNavigation] = useState<string | null>(null);
+  const scrollProgressRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    let frame = 0;
+
+    const updateProgress = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0
+          ? Math.min(100, Math.max(0, (window.scrollY / scrollableHeight) * 100))
+          : 0;
+        scrollProgressRef.current?.style.setProperty("--scroll-progress", `${progress}%`);
+        frame = 0;
+      });
+    };
+
+    const resizeObserver = new ResizeObserver(updateProgress);
+    resizeObserver.observe(document.body);
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -622,7 +652,7 @@ function PortfolioHeader() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4965FF] to-transparent opacity-80" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4965FF] to-transparent opacity-80" />
 
       <div className="site-header-inner mx-auto w-full max-w-[1440px] px-4 sm:px-7 lg:px-10">
         {/* Top row: identity, availability, and primary actions. */}
@@ -639,17 +669,21 @@ function PortfolioHeader() {
             className="group flex min-w-0 shrink-0 items-center gap-2 sm:gap-3"
           >
             <motion.span
-              animate={{ rotate: 360 }}
-              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              className="grid h-9 w-9 shrink-0 place-items-center border border-[#C8FF00]/50 bg-[#C8FF00]/5 text-[#C8FF00] shadow-[0_0_20px_rgba(200,255,0,0.08)] transition-all duration-300 group-hover:border-[#C8FF00] group-hover:shadow-[0_0_25px_rgba(200,255,0,0.25)] sm:h-11 sm:w-11"
+              whileHover={{ rotate: 45, scale: 1.06 }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ duration: 0.24 }}
+              className="site-header-brand-mark grid h-9 w-9 shrink-0 place-items-center border border-[#C8FF00]/50 bg-[#C8FF00]/5 text-[#C8FF00] shadow-[0_0_20px_rgba(200,255,0,0.08)] transition-all duration-300 group-hover:border-[#C8FF00] group-hover:shadow-[0_0_25px_rgba(200,255,0,0.25)] sm:h-11 sm:w-11"
             >
-              <Crosshair size={21} />
+              <Crosshair size={21} aria-hidden="true" />
             </motion.span>
-            <span
-              className="site-brand-name whitespace-nowrap text-[12px] font-extrabold tracking-[0.045em] text-white sm:text-lg lg:text-xl"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              ALEX AGANGA
+            <span className="site-brand-lockup">
+              <span
+                className="site-brand-name whitespace-nowrap text-[12px] font-extrabold tracking-[0.045em] text-white sm:text-lg lg:text-xl"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                ALEX AGANGA
+              </span>
+              <span className="site-brand-role">SOFTWARE · MOBILE · SYSTEMS</span>
             </span>
           </motion.a>
 
@@ -743,16 +777,17 @@ function PortfolioHeader() {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.95, y: 1 }}
                 aria-current={isActive ? "location" : undefined}
-                className={`relative flex min-h-[46px] items-center justify-center px-3 text-[12px] font-extrabold uppercase tracking-[0.07em] transition-colors duration-200 2xl:px-4 ${
-                  isActive ? "text-[#C8FF00]" : "text-slate-300 hover:text-white"
+                className={`relative flex min-h-[42px] items-center justify-center rounded-full px-3 text-[12px] font-extrabold uppercase tracking-[0.07em] transition-colors duration-200 2xl:px-4 ${
+                  isActive ? "text-[#D9FF67]" : "text-slate-300 hover:bg-[#C8FF00]/[0.06] hover:text-white"
                 }`}
                 style={{ fontFamily: "var(--font-body)" }}
               >
-                {item.label}
+                <span className="relative z-10">{item.label}</span>
                 {isActive && (
                   <motion.span
                     layoutId="alex-active-nav"
-                    className="absolute bottom-1 left-3 right-3 h-[2px] bg-[#C8FF00] shadow-[0_0_12px_rgba(200,255,0,0.85)] 2xl:left-4 2xl:right-4"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-0 rounded-full border border-[#C8FF00]/25 bg-[#C8FF00]/[0.08] shadow-[0_0_18px_rgba(200,255,0,0.1)]"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -848,6 +883,9 @@ function PortfolioHeader() {
           </motion.nav>
         )}
       </AnimatePresence>
+      <div className="site-header-progress" aria-hidden="true">
+        <span ref={scrollProgressRef} />
+      </div>
     </motion.header>
   );
 }
@@ -1426,7 +1464,7 @@ export default function Home() {
             </div>
 
             <div className="site-footer-bottom">
-              <span className="footer-copyright">© {new Date().getFullYear()} Alex Aganga. All rights reserved.</span>
+              <span className="footer-copyright">© Alex Aganga. All rights reserved.</span>
               <span className="footer-built-note">Designed &amp; built in Nairobi, Kenya.</span>
               <div className="footer-bottom-actions">
                 <span className="footer-system-status"><i aria-hidden="true" /> SYSTEM ONLINE</span>
